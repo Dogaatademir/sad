@@ -342,7 +342,7 @@
     transform: translate(4px,-4px);
   }
   .founder-portrait:hover img {
-    filter: grayscale(1) contrast(1.06);
+    filter: contrast(1.06);
     box-shadow: 0 14px 30px -20px #1b1b1a40;
   }
   :is(.career-list article,.fyy-options article,.fyy-process li):hover::after {

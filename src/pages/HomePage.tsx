@@ -39,6 +39,7 @@ export function HomePage() {
           <div className="process-intro">
             <h3 id="approach-heading">Önce anlayalım.<br/><span>Sonra planlayalım.</span></h3>
             <p>Sıtkı Arslan tarafından kurulan SAD’da, 25 yılı aşan bankacılık deneyimini işletmenizin finansal ihtiyaçlarıyla buluşturuyoruz. Analizden uygulamaya uzanan bir yol haritası oluşturuyoruz.</p>
+            <a className="text-link" href="/hakkimizda/#ekibimiz">Ekibimizi tanıyın <ArrowIcon /></a>
           </div>
         </div>
         <ol className="process-steps">

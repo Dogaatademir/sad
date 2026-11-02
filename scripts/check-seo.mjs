@@ -6,7 +6,7 @@ import { resolve, relative } from 'node:path';
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const sitemap = await readFile(resolve(dist, 'sitemap.xml'), 'utf8');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]));
-assert.deepEqual(locations.map(location => location.pathname).sort(), ['/', '/hakkimizda/', '/fyy-nedir/', '/sik-sorulan-sorular/', '/iletisim/'].sort(), 'Sitemap beş kurumsal sayfayı içermeli.');
+assert.deepEqual(locations.map(location => location.pathname).sort(), ['/', '/hakkimizda/', '/fyy-nedir/', '/sik-sorulan-sorular/', '/iletisim/', '/hakkimizda/sitki-arslan/', '/hakkimizda/zafer-goksel-karaaslan/'].sort(), 'Sitemap kurumsal sayfaları ve ekip profillerini içermeli.');
 const origin = locations[0].origin;
 const titles = new Set();
 async function findHtml(directory) {
@@ -58,7 +58,11 @@ for (const output of await findHtml(dist)) {
     assert(graph.some(entity => entity['@type'] === 'Organization' && entity.telephone === '+903124000562'));
     const page = graph.find(entity => entity['@id'] === `${location.href}#webpage`);
     assert.equal(page.url, canonical);
-    const questions = page.mainEntity ?? [];
+    const questions = Array.isArray(page.mainEntity) ? page.mainEntity : [];
+    if (page['@type'] === 'ProfilePage') {
+      const person = graph.find(entity => entity['@id'] === page.mainEntity?.['@id']);
+      assert(person?.['@type'] === 'Person' && body.includes(person.name), 'Profil şeması görünür kişiyle eşleşmeli.');
+    }
     assert.equal(questions.length, (body.match(/<details[ >]/g) ?? []).length);
     for (const question of questions) {
       assert(body.includes(question.name), 'Şemadaki soru görünür içerikte bulunmalı.');

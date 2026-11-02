@@ -63,7 +63,7 @@ export default function Layout({ children, currentPath }: LayoutProps) {
         {navigationLinks.map(({ href, label }) => <a
           key={href}
           href={href}
-          aria-current={currentPath === (href.replace(/\/+$/, '') || '/') ? 'page' : undefined}
+          aria-current={currentPath === (href.replace(/\/+$/, '') || '/') ? 'page' : href === '/hakkimizda/' && currentPath.startsWith('/hakkimizda/') ? 'location' : undefined}
         >{label}</a>)}
       </nav>
       <button ref={menuToggleRef} className="menu-toggle" aria-expanded={menu} aria-controls="mobile-navigation" aria-label={menu ? 'Menüyü kapat' : 'Menüyü aç'} onClick={() => setMenu(!menu)}><svg className="menu-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" /></svg></button>
@@ -76,7 +76,7 @@ export default function Layout({ children, currentPath }: LayoutProps) {
         </div>
         <nav className="footer-links" aria-label="Alt menü">
           <h2 className="footer-eyebrow">KURUMSAL</h2>
-          {navigationLinks.map(({ href, label }) => <a key={href} href={href} aria-current={currentPath === (href.replace(/\/+$/, '') || '/') ? 'page' : undefined}>{label}</a>)}
+          {navigationLinks.map(({ href, label }) => <a key={href} href={href} aria-current={currentPath === (href.replace(/\/+$/, '') || '/') ? 'page' : href === '/hakkimizda/' && currentPath.startsWith('/hakkimizda/') ? 'location' : undefined}>{label}</a>)}
         </nav>
         <nav className="footer-links footer-legal" aria-label="Yasal bilgiler">
           <h2 className="footer-eyebrow">YASAL BİLGİLER</h2>

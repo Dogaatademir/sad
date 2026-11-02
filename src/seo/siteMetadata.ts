@@ -1,4 +1,5 @@
 import { getStructuredData } from './structuredData';
+import { memberPath, teamMembers } from '../data/teamMembers';
 import { legalDocuments } from '../data/legalContent';
 
 export const siteOrigin = 'https://www.sitkiarslan.com';
@@ -10,33 +11,37 @@ export const pages: PageMetadata[] = [
   {
     path: '/',
     label: 'Anasayfa',
-    title: 'SAD | Finansal Yönetim Danışmalığı',
-    description: 'SAD, kredi geri ödemelerinde güçlük yaşayan işletmelere finansal yeniden yapılandırma danışmanlığı sunar. Borç analizi, planlama ve müzakere desteği.',
+    title: 'Sıtkı Arslan Danışmanlık | FYY ve Finansal Yönetim — SAD',
+    description: 'SAD — Sıtkı Arslan Danışmanlık. İşletmelere finansal yeniden yapılandırma (FYY) ve finansal yönetim danışmanlığı; borç analizi, planlama ve müzakere desteği.',
   },
   {
     path: '/hakkimizda/',
     label: 'Hakkımızda',
-    title: 'Hakkımızda | SAD',
-    description: 'Sıtkı Arslan tarafından kurulan SAD; bankacılık deneyimini finansal danışmanlık ve finansal yeniden yapılandırma süreçlerine taşır. Kurucumuz ve çalışma yaklaşımımız.',
+    title: 'Hakkımızda ve Ekibimiz | Sıtkı Arslan Danışmanlık — SAD',
+    description: 'SAD’ın kuruluşunu, çalışma yaklaşımını ve ekibini tanıyın. Sıtkı Arslan ve Zafer Göksel Karaaslan’ın bankacılık deneyimi ve uzmanlık alanları.',
   },
   {
     path: '/fyy-nedir/',
     label: 'FYY Nedir?',
-    title: 'FYY Nedir? | SAD',
+    title: 'Finansal Yeniden Yapılandırma (FYY) Nedir? | SAD',
     description: 'Finansal Yeniden Yapılandırma (FYY) nedir? Kapsamı, uygunluk değerlendirmesi, süreç ve başvuruya hazırlık hakkında SAD ile bilgi edinin.',
   },
   {
     path: '/sik-sorulan-sorular/',
     label: 'Sık Sorulan Sorular',
-    title: 'Sık Sorulan Sorular | SAD',
+    title: 'FYY Hakkında Sık Sorulan Sorular | SAD',
     description: 'Finansal yeniden yapılandırma kapsamı, başvuru değerlendirmesi ve süreç hakkında sık sorulan sorular ve yanıtları.',
   },
   {
     path: '/iletisim/',
     label: 'İletişim',
-    title: 'İletişim | SAD ',
+    title: 'İletişim | Sıtkı Arslan Danışmanlık — SAD',
     description: 'SAD ile iletişime geçin. Telefon: 0312 400 05 62. Konutkent Mahallesi, 3028. Cadde, Kule Evo No: 109, Çankaya / Ankara.',
   },
+  ...teamMembers.map(member => ({
+    path: memberPath(member), label: member.name, title: `${member.name} | ${member.role.split(' · ').at(-1)} — SAD`,
+    description: `${member.name} — ${member.role}. ${member.summary}`,
+  })),
   ...legalDocuments.map(document => ({
     path: document.path, label: document.label, title: `${document.label} | SAD`,
     description: document.description, indexable: false,

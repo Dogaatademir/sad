@@ -38,7 +38,7 @@ src/
 
 `src/styles/index.css` bütün stillerin sıralı girişidir; import sırası korunmalıdır. `scripts/prerender.mjs`, TSX sayfalarını derleme sırasında HTML’e dönüştürür. `public/` kullanılan görselleri, favicon’u ve paylaşım görselini içerir. `.openai/hosting.json` mevcut Sites proje kimliğini ve statik yayın ayarını tutar.
 
-Sayfalar: `/`, `/hakkimizda/`, `/fyy-nedir/`, `/sik-sorulan-sorular/`, `/iletisim/`. Kaynakta yalnızca bir `index.html` bulunur. Derleme bütün kurumsal ve hukuki sayfaların içeriklerini ve ayrı `404.html` çıktısını üretir. Geliştirme sunucusu TSX sayfalarını açar; üretim davranışını kontrol etmek için `npm run build` ardından `npm run preview` kullanın. Önizleme bilinmeyen adreslerde 404 durum koduyla SAD hata ekranını sunar; bilinen adresleri sondaki `/` içeren canonical adreslere yönlendirir.
+Sayfalar: `/`, `/hakkimizda/`, `/fyy-nedir/`, `/sik-sorulan-sorular/`, `/iletisim/` ve `/hakkimizda/<kişi>/` ekip profilleri. Ekip üyeleri `src/data/teamMembers.ts` içinde yönetilir; Hakkımızda kartları, profil içerikleri ve SEO sayfa listesi bu veriden üretilir. Yeni kişi eklendiğinde sitemap kontrolündeki beklenen yollar da güncellenmelidir. Kaynakta yalnızca bir `index.html` bulunur. Derleme bütün kurumsal ve hukuki sayfaların içeriklerini ve ayrı `404.html` çıktısını üretir. Geliştirme sunucusu TSX sayfalarını açar; üretim davranışını kontrol etmek için `npm run build` ardından `npm run preview` kullanın. Önizleme bilinmeyen adreslerde 404 durum koduyla SAD hata ekranını sunar; bilinen adresleri sondaki `/` içeren canonical adreslere yönlendirir.
 
 Barındırma, üretilen dosyaları adreslerinde sunmalı ve bilinmeyen adreslerde `404.html` içeriğini **HTTP 404** ile döndürmelidir. Bütün adresleri ana sayfaya yönlendiren SPA fallback kullanılmamalıdır. Gerçek barındırma davranışı yayın aşamasında ayrıca doğrulanmalıdır.
 
@@ -63,7 +63,7 @@ Form iletileri müşterinin bilgi@sitkiarslan.com adresine gider. Kullanıcını
 
 Sayfa başlıkları ve açıklamalar `src/seo/siteMetadata.ts` içinde yönetilir. Her sayfanın metni, canonical bağlantısı, Open Graph / Twitter etiketleri ve JSON-LD bilgileri ilk HTML yanıtında bulunur; JavaScript çalıştırmayan okuyucular da içeriğe ulaşır. React aynı verileri kullanır. 404 çıktısı `noindex` taşır, canonical ve JSON-LD içermez; sitemap’e dahil edilmez.
 
-`vite.config.ts`, aynı sayfa listesinden `sitemap.xml` ve `robots.txt` üretir. Robots dosyası arama motorlarını engellemez; erişim kontrolü veya indeksleme garantisi değildir. Yapılandırılmış veriler yalnızca sayfalarda görünen kurum, kurucu, adres, telefon, FYY hizmeti ve soru yanıtlarını tarif eder. Sahte değerlendirme, lisans, başarı oranı veya uzman onayı eklenmez. FAQ işaretlemesi özel bir arama görünümü garantisi taşımaz.
+`vite.config.ts`, aynı sayfa listesinden `sitemap.xml` ve `robots.txt` üretir. Robots dosyası arama motorlarını engellemez; erişim kontrolü veya indeksleme garantisi değildir. Yapılandırılmış veriler yalnızca sayfalarda görünen kurum, ekip profilleri, adres, telefon, FYY hizmeti ve soru yanıtlarını tarif eder. Sahte değerlendirme, lisans, başarı oranı veya uzman onayı eklenmez. FAQ işaretlemesi özel bir arama görünümü garantisi taşımaz.
 
 Paylaşım görseli `public/social/sad-share.png` dosyasındadır (1200 × 630 px). Açık tanımlar, soru-cevap metinleri, kurucu bilgileri, iç bağlantılar ve TBB kaynakları insanların ve makinelerin içeriği anlamasını destekler. Google’ın AI özellikleri için ayrıca `llms.txt` veya özel bir AI şeması gerekmez.
 
