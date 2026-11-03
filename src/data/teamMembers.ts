@@ -28,7 +28,7 @@ export const teamMembers: TeamMember[] = [
     ],
   },
   {
-    slug: 'zafer-goksel-karaaslan', name: 'Zafer Göksel Karaaslan', linkedIn: 'https://www.linkedin.com/in/zafer-g%C3%B6ksel-karaaslan-2742a259/', role: 'Danışman · Kredi İzleme ve Takip',
+    slug: 'zafer-goksel-karaaslan', name: 'Zafer Göksel Karaaslan', linkedIn: 'https://www.linkedin.com/in/zafer-g%C3%B6ksel-karaaslan-2742a259/', role: 'Finansal Yönetim Danışmanı',
     image: '/team/zafer-goksel-karaaslan.jpg', imageWidth: 1600, imageHeight: 1066,
     summary: '27 yıllık bankacılık deneyiminde sorunlu alacakların yönetimi, idari ve yasal takip süreçleri, müzakere ve çözüm alanlarında uzmanlaştı.',
     biography: [
