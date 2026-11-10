@@ -27,6 +27,14 @@ for (const output of await findHtml(dist)) {
     console.log(`Google doğrulama dosyası hazır: /${path}`);
     continue;
   }
+  const yandexVerification = path.match(/^yandex_([a-f0-9]+)\.html$/);
+  if (yandexVerification) {
+    const verification = await readFile(output, 'utf8');
+    assert(verification.includes(`<body>Verification: ${yandexVerification[1]}</body>`), 'Yandex doğrulama kodu dosya adıyla eşleşmeli.');
+    assert.equal(verification, await readFile(resolve(dist, '../public', path), 'utf8'), 'Yandex doğrulama dosyası içeriği korunmalı.');
+    console.log(`Yandex doğrulama dosyası hazır: /${path}`);
+    continue;
+  }
   const route = path === 'index.html' ? '/' : path === '404.html' ? '/404.html' : `/${path.replace(/index\.html$/, '')}`;
   const location = new URL(route, origin);
   const indexed = locations.some(item => item.href === location.href);
