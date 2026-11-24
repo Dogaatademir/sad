@@ -5,7 +5,7 @@ import { usePageMotion } from '../hooks/usePageMotion';
 export function TeamMemberPage({ member }: { member: TeamMember }) {
   usePageMotion('.founder-portrait, .founder-biography, .about-section-intro, .career-list article');
   const otherMembers = teamMembers.filter(person => person.slug !== member.slug);
-  return <main id="main" tabIndex={-1} className="about-page member-page">
+  return <main id="main" tabIndex={-1} className="about-page member-page" data-member={member.slug}>
     <div className="member-page-top"><a className="text-link" href="/hakkimizda/#ekibimiz">Ekibimize dön <ArrowIcon /></a><span className="eyebrow">SAD / EKİBİMİZ</span></div>
     <section className="founder-section member-profile" aria-labelledby="member-heading">
       <div className="founder-portrait"><img src={member.image} alt={member.name} width={member.imageWidth} height={member.imageHeight}/></div>
