@@ -6,7 +6,7 @@ import { resolve, relative } from 'node:path';
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const sitemap = await readFile(resolve(dist, 'sitemap.xml'), 'utf8');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]));
-assert.deepEqual(locations.map(location => location.pathname).sort(), ['/', '/hakkimizda/', '/fyy-nedir/', '/sik-sorulan-sorular/', '/iletisim/', '/hakkimizda/sitki-arslan/', '/hakkimizda/zafer-goksel-karaaslan/'].sort(), 'Sitemap kurumsal sayfaları ve ekip profillerini içermeli.');
+assert.deepEqual(locations.map(location => location.pathname).sort(), ['/', '/finansal-yonetim-danismanligi/', '/yatirim-ve-finansman/', '/yonetim-kurulu-uyeligi/', '/aile-sirketlerinde-kurumsallasma/', '/bankacilik-ve-kredi-yonetimi/', '/hakkimizda/', '/fyy-nedir/', '/sik-sorulan-sorular/', '/iletisim/', '/hakkimizda/sitki-arslan/', '/hakkimizda/zafer-goksel-karaaslan/'].sort(), 'Sitemap kurumsal sayfaları ve ekip profillerini içermeli.');
 const origin = locations[0].origin;
 const titles = new Set();
 async function findHtml(directory) {
@@ -64,6 +64,18 @@ for (const output of await findHtml(dist)) {
     assert.equal(data['@context'], 'https://schema.org');
     const graph = data['@graph'];
     assert(graph.some(entity => entity['@type'] === 'Organization' && entity.telephone === '+903124000562'));
+    if (route === '/') assert.equal(graph.filter(item => item['@type'] === 'Service').length, 6);
+    if (graph.some(item => item['@type'] === 'Service' && item.url === location.href)) {
+      const sections = ['kapsam', route === '/fyy-nedir/' ? 'uygunluk' : 'ihtiyac', 'surec', 'hazirlik'];
+      for (const id of sections) {
+        assert(body.includes(`id="${id}"`), `${route}: ${id} bölümü gerekli.`);
+      }
+      const preparation = body.split('id="hazirlik"')[1].split('</main>')[0];
+      assert(preparation.includes('href="/iletisim/"'), `${route}: ilk görüşme bağlantısı eksik.`);
+    }
+    const share = route === '/fyy-nedir/' ? 'sad-share.png' : 'sad-kurumsal.png';
+    await access(resolve(dist, 'social', share));
+    assert(head.includes(`property="og:image" content="${origin}/social/${share}"`));
     const page = graph.find(entity => entity['@id'] === `${location.href}#webpage`);
     assert.equal(page.url, canonical);
     const questions = Array.isArray(page.mainEntity) ? page.mainEntity : [];

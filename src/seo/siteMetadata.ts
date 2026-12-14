@@ -1,9 +1,10 @@
+import { advisoryServices } from '../data/services';
 import { getStructuredData } from './structuredData';
 import { memberPath, teamMembers } from '../data/teamMembers';
 import { legalDocuments } from '../data/legalContent';
 
 export const siteOrigin = 'https://www.sitkiarslan.com';
-export const socialImage = `${siteOrigin}/social/sad-share.png`;
+
 
 type PageMetadata = { path: string; label: string; title: string; description: string; indexable?: boolean };
 
@@ -11,8 +12,8 @@ export const pages: PageMetadata[] = [
   {
     path: '/',
     label: 'Anasayfa',
-    title: 'Sıtkı Arslan Danışmanlık | FYY ve Finansal Yönetim — SAD',
-    description: 'SAD — Sıtkı Arslan Danışmanlık. İşletmelere finansal yeniden yapılandırma (FYY) ve finansal yönetim danışmanlığı; borç analizi, planlama ve müzakere desteği.',
+    title: 'Sıtkı Arslan Danışmanlık | Finansal ve Kurumsal Yönetim',
+    description: 'SAD, 25 yılı aşan bankacılık deneyimiyle şirketlere finansal yönetim, yatırım, yönetim kurulu ve kurumsallaşma alanlarında danışmanlık sunar.',
   },
   {
     path: '/hakkimizda/',
@@ -29,8 +30,8 @@ export const pages: PageMetadata[] = [
   {
     path: '/sik-sorulan-sorular/',
     label: 'Sık Sorulan Sorular',
-    title: 'FYY Hakkında Sık Sorulan Sorular | SAD',
-    description: 'Finansal yeniden yapılandırma kapsamı, başvuru değerlendirmesi ve süreç hakkında sık sorulan sorular ve yanıtları.',
+    title: 'Danışmanlık Hizmetleri ve FYY Hakkında Sık Sorulan Sorular | SAD',
+    description: 'Yatırım ve finansman, yönetim kurulu üyeliği, aile şirketlerinde kurumsallaşma ve FYY hakkında sık sorulan sorular ve yanıtları.',
   },
   {
     path: '/iletisim/',
@@ -38,6 +39,9 @@ export const pages: PageMetadata[] = [
     title: 'İletişim | Sıtkı Arslan Danışmanlık — SAD',
     description: 'SAD ile iletişime geçin. Telefon: 0312 400 05 62. Konutkent Mahallesi, 3028. Cadde, Kule Evo No: 109, Çankaya / Ankara.',
   },
+  ...advisoryServices.map(({ path, heading, summary }) => ({
+    path, label: heading.join(' '), title: heading.join(' ') + ' | SAD', description: summary,
+  })),
   ...teamMembers.map(member => ({
     path: memberPath(member), label: member.name, title: `${member.name} | ${member.role.split(' · ').at(-1)} — SAD`,
     description: `${member.name} — ${member.role}. ${member.summary}`,
@@ -55,6 +59,9 @@ export function getPageHead(pathname: string) {
   const page = pages.find(item => item.path === path);
   const title = page?.title ?? 'Sayfa bulunamadı — SAD';
   const description = page?.description ?? 'Aradığınız sayfa bulunamadı. SAD ana sayfasına dönün veya bizimle iletişime geçin.';
+  const isFyy = path === '/fyy-nedir/';
+  const socialImage = siteOrigin + (isFyy ? '/social/sad-share.png' : '/social/sad-kurumsal.png');
+  const socialAlt = isFyy ? 'SAD — Finansal yeniden yapılandırma' : 'SAD — Finansal ve Kurumsal Yönetim Danışmanlığı';
   const meta: MetaTag[] = [
     { attribute: 'name', name: 'description', content: description },
     { attribute: 'name', name: 'robots', content: page && page.indexable !== false ? 'index, follow, max-image-preview:large' : 'noindex, follow' },
@@ -69,12 +76,12 @@ export function getPageHead(pathname: string) {
     { attribute: 'property', name: 'og:image:type', content: 'image/png' },
     { attribute: 'property', name: 'og:image:width', content: '1200' },
     { attribute: 'property', name: 'og:image:height', content: '630' },
-    { attribute: 'property', name: 'og:image:alt', content: 'SAD — Finansal yeniden yapılandırma. Borç analizi, yapılandırma planı ve müzakere desteği.' },
+    { attribute: 'property', name: 'og:image:alt', content: socialAlt },
     { attribute: 'name', name: 'twitter:card', content: 'summary_large_image' },
     { attribute: 'name', name: 'twitter:title', content: title },
     { attribute: 'name', name: 'twitter:description', content: description },
     { attribute: 'name', name: 'twitter:image', content: socialImage },
-    { attribute: 'name', name: 'twitter:image:alt', content: 'SAD — Finansal yeniden yapılandırma' },
+    { attribute: 'name', name: 'twitter:image:alt', content: socialAlt },
   ];
   return { title, canonical: page ? `${siteOrigin}${page.path}` : null, meta, structuredData: page ? getStructuredData(siteOrigin, page) : null };
 }
