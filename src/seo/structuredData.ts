@@ -1,6 +1,7 @@
 import { memberPath, teamMembers } from '../data/teamMembers';
 import { contactDetails } from '../data/contactDetails';
-import { fyyQuestions } from '../data/faqContent';
+import { services } from '../data/services';
+import { fyyQuestions, advisoryQuestions } from '../data/faqContent';
 import { sourceLinks } from '../data/sourceLinks';
 
 type Entity = Record<string, unknown>;
@@ -9,12 +10,12 @@ export function getStructuredData(origin: string, page: { path: string; title: s
   const organizationId = `${origin}/#organization`;
   const founderId = `${origin}/hakkimizda/sitki-arslan/#person`;
   const member = teamMembers.find(person => memberPath(person) === page.path);
-  const serviceId = `${origin}/#fyy-danismanligi`;
+  const service = services.find(item => item.path === page.path);
   const url = `${origin}${page.path}`;
   const organization: Entity = {
     '@type': 'Organization', '@id': organizationId,
     name: 'SAD — Sıtkı Arslan Danışmanlık', alternateName: 'SAD', url: `${origin}/`,
-    description: 'Finansal yeniden yapılandırma ve finansal danışmanlık.',
+    description: 'Şirketlere finansal ve kurumsal yönetim danışmanlığı.',
     telephone: contactDetails.phoneHref.replace('tel:', ''),
     email: contactDetails.email,
     logo: `${origin}/SAD%20LOGO%20NAVBAR.png`,
@@ -33,26 +34,24 @@ export function getStructuredData(origin: string, page: { path: string; title: s
     sameAs: [person.linkedIn],
     worksFor: { '@id': organizationId },
   }));
-  const service: Entity = {
-    '@type': 'Service', '@id': serviceId,
-    name: 'Finansal yeniden yapılandırma danışmanlığı',
-    serviceType: 'FYY danışmanlığı', url: `${origin}/fyy-nedir/`,
-    provider: { '@id': organizationId },
-    description: 'Borç analizi, yapılandırma planlaması, başvuru hazırlığı ve alacaklı kuruluşlarla görüşmelerin takibi.',
-  };
-  const questions = page.path === '/sik-sorulan-sorular/' ? fyyQuestions : null;
+  const offerings = services.filter(item => page.path === '/' || item === service).map(item => ({
+    '@type': 'Service', '@id': origin + item.path + '#service',
+    name: item.name, serviceType: item.name, url: origin + item.path,
+    provider: { '@id': organizationId }, description: item.summary,
+  }));
+  const questions = page.path === '/sik-sorulan-sorular/' ? [...advisoryQuestions, ...fyyQuestions] : null;
   const pageEntity: Entity = {
     '@type': questions ? ['WebPage', 'FAQPage'] : page.path === '/hakkimizda/' ? 'AboutPage' : page.path === '/iletisim/' ? 'ContactPage' : member ? 'ProfilePage' : 'WebPage',
     '@id': `${url}#webpage`, url, name: page.title, description: page.description,
     inLanguage: 'tr-TR', isPartOf: { '@id': `${origin}/#website` },
     publisher: { '@id': organizationId },
-    about: { '@id': questions ? serviceId : organizationId },
+    about: { '@id': service ? url + '#service' : organizationId },
     ...(member ? { mainEntity: { '@id': `${url}#person` } } : {}),
     ...(questions ? { mainEntity: questions.map(([question, answer]) => ({
       '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer },
     })), citation: [sourceLinks.tbb] } : {}),
   };
-  const graph: Entity[] = [organization, ...people, service, {
+  const graph: Entity[] = [organization, ...people, ...offerings, {
     '@type': 'WebSite', '@id': `${origin}/#website`, url: `${origin}/`,
     name: 'SAD — Sıtkı Arslan Danışmanlık', inLanguage: 'tr-TR', publisher: { '@id': organizationId },
   }, pageEntity];

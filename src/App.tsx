@@ -1,3 +1,5 @@
+import { advisoryServices } from './data/services';
+import { ServicePage } from './pages/ServicePage';
 import Layout from './layouts/layout';
 import { usePageMetadata } from './hooks/usePageMetadata';
 import { HomePage } from './pages/HomePage';
@@ -16,7 +18,8 @@ export default function App({ pathname = window.location.pathname }: { pathname?
   usePageMetadata(currentPath);
   const legalDocument = legalDocuments.find(document => document.path === `${currentPath}/`);
   const member = teamMembers.find(person => memberPath(person) === `${currentPath}/`);
-  const page = member ? <TeamMemberPage member={member} /> : currentPath === '/iletisim' ? <ContactPage />
+  const service = advisoryServices.find(item => item.path === `${currentPath}/`);
+  const page = service ? <ServicePage service={service} /> : member ? <TeamMemberPage member={member} /> : currentPath === '/iletisim' ? <ContactPage />
     : currentPath === '/hakkimizda' ? <AboutPage />
     : currentPath === '/fyy-nedir' ? <FyyPage />
     : currentPath === '/sik-sorulan-sorular' ? <FaqPage />
